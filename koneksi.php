@@ -1,5 +1,14 @@
 <?php
 
+// Jika pengguna terbuka di localhost:8080, arahkan ke localhost port 80.
+if (isset($_SERVER['HTTP_HOST']) && preg_match('/^(localhost|127\.0\.0\.1):8080$/i', $_SERVER['HTTP_HOST'])) {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = preg_replace('/:(8080)$/', '', $_SERVER['HTTP_HOST']);
+    $url = $scheme . '://' . $host . $_SERVER['REQUEST_URI'];
+    header('Location: ' . $url, true, 301);
+    exit;
+}
+
 // Session path lokal (hanya aktif jika folder tmp/sessions tersedia)
 $local_session_path = __DIR__ . '/tmp/sessions';
 if (is_dir($local_session_path) && is_writable($local_session_path)) {
