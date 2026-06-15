@@ -1,0 +1,12 @@
+/.idea/
+/.vscode/
+/node_modules/
+/vendor/
+/.env
+error_log
+/tmp/
+*.log
+*.sql
+*.sql.gz
+.DS_Store
+Thumbs.db

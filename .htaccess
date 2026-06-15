@@ -1,0 +1,70 @@
+Options -Indexes
+RewriteEngine On
+
+# Paksa HTTPS hanya di hosting, jangan di localhost/XAMPP
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect /index.php ke /
+RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# Redirect /apapun.php ke /apapun (hapus .php dari URL)
+RewriteCond %{THE_REQUEST} \s/([^.]+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# ============================================================
+# URL BERSIH → FILE ASLI
+# ============================================================
+# /login → Gradiezh.php
+RewriteRule ^login$ Gradiezh.php [NC,L]
+
+# /login-guru → guru_login.php
+RewriteRule ^login-guru$ guru_login.php [NC,L]
+
+# /dashboard → dashboard_guru.php atau dashboard_siswa.php
+RewriteRule ^dashboard-guru$ dashboard_guru.php [NC,L]
+RewriteRule ^dashboard$ dashboard_siswa.php [NC,L]
+
+# /materi → materi.php
+RewriteRule ^materi$ materi.php [NC,L]
+RewriteRule ^data-materi$ data_materi.php [NC,L]
+
+# /latihan → latihan.php
+RewriteRule ^latihan$ latihan.php [NC,L]
+
+# /kalkulator → kalkulator.php
+RewriteRule ^kalkulator$ kalkulator.php [NC,L]
+
+# /contoh → contoh.php
+RewriteRule ^contoh$ contoh.php [NC,L]
+
+# /progress → progress_siswa.php
+RewriteRule ^progress$ progress_siswa.php [NC,L]
+
+# /statistik → statistik.php
+RewriteRule ^statistik$ statistik.php [NC,L]
+
+# /nilai → data_nilai.php
+RewriteRule ^nilai$ data_nilai.php [NC,L]
+
+# /soal → manajemen_soal.php
+RewriteRule ^soal$ manajemen_soal.php [NC,L]
+
+# /akun-guru → akun_guru.php
+RewriteRule ^akun-guru$ akun_guru.php [NC,L]
+
+# /logout → logout.php
+RewriteRule ^logout$ logout.php [NC,L]
+
+# ============================================================
+
+# Kalau file/folder asli ada, langsung serve
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback: Map URL tanpa .php ke file .php
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
