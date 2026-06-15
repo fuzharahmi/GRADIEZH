@@ -134,7 +134,7 @@
 
     const timer = document.getElementById('quizTimer');
     if (timer && !document.getElementById('mulaiBtn')) {
-        let seconds = Number(timer.dataset.seconds || 600);
+        let seconds = Number(timer.dataset.seconds || 1800);
         const quizForm = document.querySelector('[data-quiz-form]');
 
         const tick = function () {

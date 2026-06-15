@@ -118,7 +118,7 @@ require_once __DIR__ . '/header.php';
             </div>
             <?php if (!$showReview && $latihanUnlocked): ?>
                 <div class="topbar-actions">
-                    <div class="timer-pill">Timer <span id="quizTimer" data-seconds="600">10:00</span></div>
+                    <div class="timer-pill">Timer <span id="quizTimer" data-seconds="1800">30:00</span></div>
                     <a class="btn ghost" id="openKalkulatorBtn" href="kalkulator.php" style="display: none;">Buka Kalkulator</a>
                 </div>
             <?php endif; ?>
@@ -253,7 +253,7 @@ require_once __DIR__ . '/header.php';
                         <div class="start-quiz-info">
                             <div class="info-item">
                                 <span class="info-icon">⏱️</span>
-                                <span class="info-text">Waktu: 10 Menit</span>
+                                <span class="info-text">Waktu: 30 Menit</span>
                             </div>
                             <div class="info-item">
                                 <span class="info-icon">📝</span>
@@ -448,13 +448,13 @@ require_once __DIR__ . '/header.php';
                     });
 
                     if (!initializeFromState()) {
-                        timer.textContent = formatTime(Number(timer.dataset.seconds || 600));
+                        timer.textContent = formatTime(Number(timer.dataset.seconds || 1800));
                     }
 
 
                     mulaiBtn.addEventListener('click', function () {
                         showQuiz();
-                        const duration = Number(timer.dataset.seconds || 600);
+                        const duration = Number(timer.dataset.seconds || 1800);
                         saveState({ started: true, expiresAt: Date.now() + duration * 1000 });
                         restoreAnswers();
                         startTimer(duration);
