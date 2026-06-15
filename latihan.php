@@ -6,6 +6,9 @@ $userId = (int) $_SESSION['user_id'];
 $latihanCode = get_app_setting('latihan_code', 'GRADIEN');
 $latihanUnlocked = isset($_SESSION['latihan_code_ok']) && hash_equals($latihanCode, (string) $_SESSION['latihan_code_ok']);
 
+$latihanDurationMinutes = (int) get_app_setting('latihan_duration', '30');
+$durationSeconds = max(1, $latihanDurationMinutes) * 60;
+
 // Get all attempts for this user
 $attemptCount = get_attempt_count($koneksi, $userId);
 $bestScore = best_score($koneksi, $userId);
@@ -118,7 +121,7 @@ require_once __DIR__ . '/header.php';
             </div>
             <?php if (!$showReview && $latihanUnlocked): ?>
                 <div class="topbar-actions">
-                    <div class="timer-pill">Timer <span id="quizTimer" data-seconds="1800">30:00</span></div>
+                    <div class="timer-pill">Timer <span id="quizTimer" data-seconds="<?= $durationSeconds; ?>"><?= sprintf('%d:%02d', floor($durationSeconds/60), $durationSeconds%60); ?></span></div>
                     <a class="btn ghost" id="openKalkulatorBtn" href="kalkulator.php" style="display: none;">Buka Kalkulator</a>
                 </div>
             <?php endif; ?>
@@ -253,7 +256,7 @@ require_once __DIR__ . '/header.php';
                         <div class="start-quiz-info">
                             <div class="info-item">
                                 <span class="info-icon">⏱️</span>
-                                <span class="info-text">Waktu: 30 Menit</span>
+                                <span class="info-text">Waktu: <?= e($latihanDurationMinutes); ?> Menit</span>
                             </div>
                             <div class="info-item">
                                 <span class="info-icon">📝</span>

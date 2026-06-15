@@ -119,6 +119,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         redirect_to('dashboard_guru.php?view=soal');
     }
 
+    if ($formType === 'update_latihan_duration') {
+        $minutes = (int) ($_POST['latihan_duration'] ?? 0);
+        if ($minutes <= 0) {
+            flash('error', 'Durasi latihan harus berupa angka menit lebih dari 0.');
+            redirect_to('dashboard_guru.php?view=soal');
+        }
+        save_app_setting('latihan_duration', (string) $minutes);
+        flash('success', 'Durasi latihan berhasil diperbarui.');
+        redirect_to('dashboard_guru.php?view=soal');
+    }
+
     $pertanyaan = trim($_POST['pertanyaan'] ?? '');
     $opsiA = trim($_POST['opsi_a'] ?? '');
     $opsiB = trim($_POST['opsi_b'] ?? '');
@@ -156,6 +167,7 @@ $rataNilai = $summaryNilai['rata'] === null ? 0 : round((float) $summaryNilai['r
 $nilaiTertinggi = $summaryNilai['tertinggi'] ?? 0;
 $nilaiTerendah = $summaryNilai['terendah'] ?? 0;
 $currentLatihanCode = get_app_setting('latihan_code', 'GRADIEN');
+$currentLatihanDuration = (int) get_app_setting('latihan_duration', '30');
 
 $editData = null;
 if ($view === 'soal' && isset($_GET['edit'])) {
@@ -514,6 +526,17 @@ require_once __DIR__ . '/header.php';
                         <input type="text" name="latihan_code" value="<?= e($currentLatihanCode); ?>" autocomplete="off" required>
 
                         <button class="btn primary full" type="submit">Simpan Kode</button>
+                    </form>
+
+                    <form class="manage-form" method="POST" data-validate>
+                        <p class="eyebrow">Durasi Latihan</p>
+                        <h2>Atur Waktu (Menit)</h2>
+                        <input type="hidden" name="form_type" value="update_latihan_duration">
+
+                        <label>Durasi (menit)</label>
+                        <input type="number" name="latihan_duration" value="<?= e($currentLatihanDuration); ?>" min="1" step="1" required>
+
+                        <button class="btn primary full" type="submit">Simpan Durasi</button>
                     </form>
 
                     <form class="manage-form" method="POST" data-validate>
