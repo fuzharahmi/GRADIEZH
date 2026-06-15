@@ -8,5 +8,8 @@ error_log
 *.log
 *.sql
 *.sql.gz
+.env
+.env.local
+koneksi.php
 .DS_Store
 Thumbs.db
